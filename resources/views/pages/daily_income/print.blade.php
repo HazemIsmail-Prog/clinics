@@ -48,7 +48,7 @@
                     <td class="text-left">{{$invoice->doctor->department->name}}</td>
                     <td class="text-left">{{$invoice->doctor->name}}</td>
                    <!-- <td class="text-left">{{$invoice->nurse_id ? $invoice->nurse->name : '-'}}</td> -->
-                    <td class="text-right">{{number_format($invoice->cash + $invoice->knet + $invoice->visa + $invoice->master + $invoice->knet_link + $invoice->credit_link + $invoice->deema_link,3)}}</td>
+                    <td class="text-right">{{number_format($invoice->cash + $invoice->knet + $invoice->visa + $invoice->master + $invoice->knet_link + $invoice->credit_link + $invoice->deema_link + $invoice->kib_link,3)}}</td>
                 </tr>
             @endforeach
             </tbody>

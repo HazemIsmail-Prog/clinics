@@ -45,6 +45,7 @@ class InvoiceModal extends Component
     public $knet_link;
     public $credit_link;
     public $deema_link;
+    public $kib_link;
     public $balance;
     public $notes;
     public $rows_number = 1;
@@ -77,6 +78,7 @@ class InvoiceModal extends Component
                 'knet_link' => 'nullable | numeric | min:0',
                 'credit_link' => 'nullable | numeric | min:0',
                 'deema_link' => 'nullable | numeric | min:0',
+                'kib_link' => 'nullable | numeric | min:0',
                 'balance' => 'numeric | min:0',
             ];
         }
@@ -127,6 +129,7 @@ class InvoiceModal extends Component
             $this->knet_link = $this->invoice->knet_link == 0 ? '' : $this->invoice->knet_link;
             $this->credit_link = $this->invoice->credit_link == 0 ? '' : $this->invoice->credit_link;
             $this->deema_link = $this->invoice->deema_link == 0 ? '' : $this->invoice->deema_link;
+            $this->kib_link = $this->invoice->kib_link == 0 ? '' : $this->invoice->kib_link;
             $this->notes = $this->invoice->notes;
             $this->patient_id = $this->invoice->patient_id;
             $this->is_insurance = $this->invoice->type == 'Insurance Invoice';
@@ -155,6 +158,7 @@ class InvoiceModal extends Component
                 $this->knet_link = '';
                 $this->credit_link = '';
                 $this->deema_link = '';
+                $this->kib_link = '';
                 $this->notes = '';
         
                 $this->doctors = [];
@@ -196,6 +200,7 @@ class InvoiceModal extends Component
             case 'knet_link':
             case 'credit_link':
             case 'deema_link':
+            case 'kib_link':
             case 'is_insurance':
                 $this->get_total_and_balance();
                 break;
@@ -226,6 +231,9 @@ class InvoiceModal extends Component
                 break;
             case 'deema_link':
                 $this->deema_link = $this->total_amount;
+                break;
+            case 'kib_link':
+                $this->kib_link = $this->total_amount;
                 break;
         }
         $this->get_total_and_balance();
@@ -279,6 +287,7 @@ class InvoiceModal extends Component
         $this->knet_link = '';
         $this->credit_link = '';
         $this->deema_link = '';
+        $this->kib_link = '';
     }
 
     public function get_total_and_balance()
@@ -299,6 +308,7 @@ class InvoiceModal extends Component
             $this->knet_link = '';
             $this->credit_link = '';
             $this->deema_link = '';
+            $this->kib_link = '';
             $this->total_paid = 0;
             $this->balance = 0;
             $this->difference = 0;
@@ -311,7 +321,7 @@ class InvoiceModal extends Component
                 ($this->master !== "" ? $this->master : 0) +
                 ($this->knet_link !== "" ? $this->knet_link : 0) +
                 ($this->credit_link !== "" ? $this->credit_link : 0) +
-                ($this->deema_link !== "" ? $this->deema_link : 0);
+                ($this->deema_link !== "" ? $this->deema_link : 0) + ($this->kib_link !== "" ? $this->kib_link : 0);
             $this->balance = $this->total_amount - $total_paid;
             $this->difference = $this->total_amount - $total_paid;
         }
@@ -370,6 +380,7 @@ class InvoiceModal extends Component
             'knet_link' => $this->knet_link == "" ? 0 : $this->knet_link,
             'credit_link' => $this->credit_link == "" ? 0 : $this->credit_link,
             'deema_link' => $this->deema_link == "" ? 0 : $this->deema_link,
+            'kib_link' => $this->kib_link == "" ? 0 : $this->kib_link,
             'balance' => $this->balance,
             'type' => $this->is_insurance ? 'Insurance Invoice' : 'Billing Invoice',
             'notes' => $this->notes,
@@ -412,6 +423,7 @@ class InvoiceModal extends Component
             'knet_link' => $this->knet_link == "" ? 0 : $this->knet_link,
             'credit_link' => $this->credit_link == "" ? 0 : $this->credit_link,
             'deema_link' => $this->deema_link == "" ? 0 : $this->deema_link,
+            'kib_link' => $this->kib_link == "" ? 0 : $this->kib_link,
             'balance' => $this->balance,
             'type' => $this->is_insurance ? 'Insurance Invoice' : 'Billing Invoice',
             'notes' => $this->notes,
@@ -695,6 +707,25 @@ class InvoiceModal extends Component
                     'account_group_id' => auth()->user()->clinic->account_group_id,
                     'account_id' => $bank_charge_account,  // Bank Charge Account
                     'narration' => 'Deema Link Bank Charges of Inv-' . $invoice_no . ' for ' . $clinic_name,
+                    'debit' => $commission,
+                    'credit' => 0,
+                ];
+            }
+
+            if ($this->kib_link > 0) {
+                $commission = round($this->kib_link * 5 / 100 , 3 );
+                $voucher_details_data [] = [
+                    'account_group_id' => auth()->user()->clinic->account_group_id,
+                    'account_id' => $bank_account,  // Bank Account
+                    'narration' => 'KIB Link of Inv-' . $invoice_no . ' for ' . $clinic_name,
+                    'debit' => $this->kib_link  - $commission,
+                    'credit' => 0,
+                ];
+
+                $voucher_details_data [] = [
+                    'account_group_id' => auth()->user()->clinic->account_group_id,
+                    'account_id' => $bank_charge_account,  // Bank Charge Account
+                    'narration' => 'KIB Link Bank Charges of Inv-' . $invoice_no . ' for ' . $clinic_name,
                     'debit' => $commission,
                     'credit' => 0,
                 ];

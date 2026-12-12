@@ -29,6 +29,7 @@ class BalanceInvoice extends Component
     public $knet_link;
     public $credit_link;
     public $deema_link;
+    public $kib_link;
     public $balance;
     public $difference;
     public $notes;
@@ -44,6 +45,7 @@ class BalanceInvoice extends Component
             'knet_link' => 'nullable | numeric | min:0',
             'credit_link' => 'nullable | numeric | min:0',
             'deema_link' => 'nullable | numeric | min:0',
+            'kib_link' => 'nullable | numeric | min:0',
             'balance' => 'numeric | min:0',
             'total_paid' => 'numeric|required|not_in:0'
         ];
@@ -85,6 +87,7 @@ class BalanceInvoice extends Component
                 $this->knet_link = $this->invoice_to_edit->knet_link > 0 ? $this->invoice_to_edit->knet_link : '';
                 $this->credit_link = $this->invoice_to_edit->credit_link > 0 ? $this->invoice_to_edit->credit_link : '';
                 $this->deema_link = $this->invoice_to_edit->deema_link > 0 ? $this->invoice_to_edit->deema_link : '';
+                $this->kib_link = $this->invoice_to_edit->kib_link > 0 ? $this->invoice_to_edit->kib_link : '';
                 $this->get_total_and_balance();
                 break;
         }
@@ -101,6 +104,7 @@ class BalanceInvoice extends Component
             case 'knet_link':
             case 'credit_link':
             case 'deema_link':
+            case 'kib_link':
             case 'is_insurance':
                 $this->get_total_and_balance();
                 break;
@@ -160,6 +164,7 @@ class BalanceInvoice extends Component
             'knet_link' => $this->knet_link == "" ? 0 : $this->knet_link,
             'credit_link' => $this->credit_link == "" ? 0 : $this->credit_link,
             'deema_link' => $this->deema_link == "" ? 0 : $this->deema_link,
+            'kib_link' => $this->kib_link == "" ? 0 : $this->kib_link,
             'balance' => $this->balance,
             'type' => 'Balance Invoice',
             'notes' => $this->notes,
@@ -200,6 +205,7 @@ class BalanceInvoice extends Component
             'knet_link' => $this->knet_link == "" ? 0 : $this->knet_link,
             'credit_link' => $this->credit_link == "" ? 0 : $this->credit_link,
             'deema_link' => $this->deema_link == "" ? 0 : $this->deema_link,
+            'kib_link' => $this->kib_link == "" ? 0 : $this->kib_link,
             'balance' => $this->balance,
             'notes' => $this->notes,
         ];
@@ -435,6 +441,25 @@ class BalanceInvoice extends Component
             ];
         }
 
+        if ($this->kib_link > 0) {
+            $commission = round($this->kib_link * 5 / 100 , 3 );
+            $voucher_details_data [] = [
+                'account_group_id' => auth()->user()->clinic->account_group_id,
+                'account_id' => $bank_account,  // Bank Account
+                'narration' => 'KIB Link of Inv-' . $current_invoice_no . ' for ' . auth()->user()->clinic->name . ' (Ref: ' . $ref_invoice_no . ")",
+                'debit' => $this->kib_link  - $commission,
+                'credit' => 0,
+            ];
+
+            $voucher_details_data [] = [
+                'account_group_id' => auth()->user()->clinic->account_group_id,
+                'account_id' => $bank_charge_account,  // Bank Charge Account
+                'narration' => 'KIB Bank Charges of Inv-' . $current_invoice_no . ' for ' . auth()->user()->clinic->name . ' (Ref: ' . $ref_invoice_no . ")",
+                'debit' => $commission,
+                'credit' => 0,
+            ];
+        }
+
 
 
         return $voucher_details_data;
@@ -466,6 +491,9 @@ class BalanceInvoice extends Component
             case 'deema_link':
                 $this->deema_link = $this->total_amount;
                 break;
+            case 'kib_link':
+                $this->kib_link = $this->total_amount;
+                break;
         }
         $this->get_total_and_balance();
     }
@@ -479,6 +507,7 @@ class BalanceInvoice extends Component
         $this->knet_link = '';
         $this->credit_link = '';
         $this->deema_link = '';
+        $this->kib_link = '';
     }
 
     public function get_total_and_balance()
@@ -493,7 +522,7 @@ class BalanceInvoice extends Component
             ($this->master !== "" ? $this->master : 0)+
             ($this->knet_link !== "" ? $this->knet_link : 0)+
             ($this->credit_link !== "" ? $this->credit_link : 0)+
-            ($this->deema_link !== "" ? $this->deema_link : 0);
+            ($this->deema_link !== "" ? $this->deema_link : 0) + ($this->kib_link !== "" ? $this->kib_link : 0);
         $this->balance = $this->total_amount - $this->total_paid;
         $this->difference = $this->total_amount - $this->total_paid;
         $this->validate();

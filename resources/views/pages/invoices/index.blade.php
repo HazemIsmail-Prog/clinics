@@ -151,7 +151,7 @@
                                 <td class="text-right">{{$invoice->master > 0 ? number_format($invoice->master, 3) : '-'}}</td>
                                 <td class="text-right">
                                     <div>
-                                        {{$invoice->knet_link + $invoice->credit_link + $invoice->deema_link > 0 ? number_format($invoice->knet_link + $invoice->credit_link + $invoice->deema_link, 3) : '-'}}
+                                        {{$invoice->knet_link + $invoice->credit_link + $invoice->deema_link + $invoice->kib_link > 0 ? number_format($invoice->knet_link + $invoice->credit_link + $invoice->deema_link + $invoice->kib_link, 3) : '-'}}
                                     </div>
                                     <div>
                                         @if ($invoice->knet_link > 0)
@@ -162,6 +162,9 @@
                                         @endif
                                         @if ($invoice->deema_link > 0)
                                             <span style="font-size: 0.6rem" class="badge badge-pill badge-danger">Deema</span>
+                                        @endif
+                                        @if ($invoice->kib_link > 0)
+                                            <span style="font-size: 0.6rem" class="badge badge-pill badge-info">KIB</span>
                                         @endif
                                     </div>
                                 </td>

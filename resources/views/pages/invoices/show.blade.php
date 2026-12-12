@@ -213,6 +213,13 @@
                         <td class="text-right">{{number_format($invoice->deema_link, 3)}}</td>
                     </tr>
                 @endif
+                @if($invoice->kib_link > 0)
+
+                    <tr>
+                        <th class="text-right">KIB Link</th>
+                        <td class="text-right">{{number_format($invoice->kib_link, 3)}}</td>
+                    </tr>
+                @endif
                 @if($invoice->balance > 0)
 
                     <tr>

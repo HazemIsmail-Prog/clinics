@@ -159,6 +159,22 @@
                                     </button>
                                 </td>
                             </tr>
+                            <tr>
+                                <td class="text-center">
+                                    KIB Link
+                                </td>
+                                <td>
+                                    <input wire:model="kib_link" type="number" name="kib_link" id="kib_link"
+                                           placeholder="KIB Link"
+                                           class="form-control bg-transparent {{ $errors->has('total_paid') ? 'is-invalid' : '' }}"
+                                           step="0.001">
+                                </td>
+                                <td>
+                                    <button wire:click="pay_all('kib_link')" tabindex="-1"
+                                            class="btn btn-outline-primary btn-sm">Pay All
+                                    </button>
+                                </td>
+                            </tr>
                         </table>
 
                         {{-- <table class="table table-borderless">

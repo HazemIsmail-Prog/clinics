@@ -51,9 +51,9 @@
                     <td class="text-right">{{$row->knet <= 0 ? '-' : number_format($row->knet,3)}}</td>
                     <td class="text-right">{{$row->visa <= 0 ? '-' : number_format($row->visa,3)}}</td>
                     <td class="text-right">{{$row->master <= 0 ? '-' : number_format($row->master,3)}}</td>
-                    <td class="text-right">{{$row->knet_link + $row->credit_link + $row->deema_link <= 0 ? '-' : number_format($row->knet_link + $row->credit_link + $row->deema_link,3)}}</td>
+                    <td class="text-right">{{$row->knet_link + $row->credit_link + $row->deema_link + $row->kib_link <= 0 ? '-' : number_format($row->knet_link + $row->credit_link + $row->deema_link + $row->kib_link,3)}}</td>
                     <td class="text-right">{{$row->balance <= 0 ? '-' : number_format($row->balance,3)}}</td>
-                    <td class="text-right">{{$row->cash + $row->knet + $row->visa + $row->master + $row->knet_link + $row->credit_link + $row->deema_link <= 0 ? '-' : number_format($row->cash + $row->knet + $row->visa + $row->master + $row->knet_link + $row->credit_link + $row->deema_link,3)}}</td>
+                    <td class="text-right">{{$row->cash + $row->knet + $row->visa + $row->master + $row->knet_link + $row->credit_link + $row->deema_link + $row->kib_link <= 0 ? '-' : number_format($row->cash + $row->knet + $row->visa + $row->master + $row->knet_link + $row->credit_link + $row->deema_link + $row->kib_link,3)}}</td>
                 </tr>
 
             @endforeach
@@ -64,9 +64,9 @@
                 <th class="text-right">{{$data->sum('knet') <= 0 ? '-' : number_format($data->sum('knet'),3) }}</th>
                 <th class="text-right">{{$data->sum('visa') <= 0 ? '-' : number_format($data->sum('visa'),3) }}</th>
                 <th class="text-right">{{$data->sum('master') <= 0 ? '-' : number_format($data->sum('master'),3) }}</th>
-                <th class="text-right">{{$data->sum('knet_link') + $data->sum('credit_link') + $data->sum('deema_link') <= 0 ? '-' : number_format($data->sum('knet_link') + $data->sum('credit_link') + $data->sum('deema_link'),3) }}</th>
+                <th class="text-right">{{$data->sum('knet_link') + $data->sum('credit_link') + $data->sum('deema_link') + $data->sum('kib_link') <= 0 ? '-' : number_format($data->sum('knet_link') + $data->sum('credit_link') + $data->sum('deema_link') + $data->sum('kib_link'),3) }}</th>
                 <th class="text-right">{{$data->sum('balance') <= 0 ? '-' : number_format($data->sum('balance'),3) }}</th>
-                <th class="text-right">{{$data->sum('cash') + $data->sum('knet') + $data->sum('visa') + $data->sum('master') + $data->sum('knet_link') + $data->sum('credit_link') + $data->sum('deema_link') <= 0 ? '-' : number_format($data->sum('cash') + $data->sum('knet') + $data->sum('visa') + $data->sum('master') + $data->sum('knet_link') + $data->sum('credit_link') + $data->sum('deema_link'),3) }}</th>
+                <th class="text-right">{{$data->sum('cash') + $data->sum('knet') + $data->sum('visa') + $data->sum('master') + $data->sum('knet_link') + $data->sum('credit_link') + $data->sum('deema_link') + $data->sum('kib_link') <= 0 ? '-' : number_format($data->sum('cash') + $data->sum('knet') + $data->sum('visa') + $data->sum('master') + $data->sum('knet_link') + $data->sum('credit_link') + $data->sum('deema_link') + $data->sum('kib_link'),3) }}</th>
             </tr>
 
             </tbody>
