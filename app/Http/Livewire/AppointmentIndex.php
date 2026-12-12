@@ -16,7 +16,6 @@ class AppointmentIndex extends Component
     public $date;
     public $departments;
     public $show_cancelled;
-    public $cancelled_appointments_count;
 
     //Render & Mount -------------------------------------------------
     public function render()
@@ -26,12 +25,11 @@ class AppointmentIndex extends Component
     }
     public function mount()
     {
-        $this->departments = AppDepartment::loggedClinic()->whereActive(1)->whereHas('app_devices',function ($q){
-            $q->whereActive(1);
-        })->get();
+        $this->departments = auth()->user()->clinic->app_departments;
+//        $this->departments = AppDepartment::loggedClinic()->whereActive(1)->whereHas('app_devices',function ($q){
+//            $q->whereActive(1);
+//        })->get();
         $this->show_cancelled = false;
-        $this->cancelled_appointments_count = 0;
-
         $this->update_view_data();
     }
     //----------------------------------------------------------------
@@ -52,9 +50,6 @@ class AppointmentIndex extends Component
     }
     public function update_view_data()
     {
-
-
-
         $this->resources = [];
         $this->events = [];
         $devices = AppDevice::loggedClinic()->where('app_department_id', $this->app_department)->whereActive(1)->get();
@@ -66,22 +61,23 @@ class AppointmentIndex extends Component
                 'department' => $device->app_department_id,
             ];
         }
-        if ($this->show_cancelled){
-            $appointments = Appointment::loggedClinic()->with('status','nurse')->where('date', $this->date)->whereIn('device_id', $devices->pluck('id'))->get();
-        }else{
-            $appointments = Appointment::loggedClinic()->with('status','nurse')->where('date', $this->date)->whereIn('device_id', $devices->pluck('id'))->where('status_id','!=',6)->get();
+
+        $appointments = Appointment::loggedClinic()
+            ->select('id','patient_file_no','name','nurse_id','date','start','end','device_id','status_id')
+            ->with('status','nurse')
+            ->where('date', $this->date)
+            ->whereIn('device_id', $devices->pluck('id'))
+            ->get();
+
+        if (!$this->show_cancelled){
+            $appointments = $appointments->where('status_id','!=',6);
         }
-
-
-
-        $this->cancelled_appointments_count = Appointment::loggedClinic()->with('status')->where('date', $this->date)->whereIn('device_id', $devices->pluck('id'))->where('status_id',6)->count();
-
-
 
         foreach ($appointments as $appointment) {
             $this->events[] = [
                 'id' => $appointment->id,
-                'title' => ($appointment->patient_file_no == 0 ? 'New' : $appointment->patient_file_no) . " - " . $appointment->name . ($appointment->nurse_id ? " - " . $appointment->nurse->name : '' ),
+                'title' => ($appointment->patient_file_no == 0 ? 'New' : $appointment->patient_file_no) . " - " . $appointment->name,
+//                'title' => ($appointment->patient_file_no == 0 ? 'New' : $appointment->patient_file_no) . " - " . $appointment->name . ($appointment->nurse_id ? " - //" . $appointment->nurse->name : '' ),
                 'start' => date('Y-m-d', strtotime($appointment->date)) . 'T' . $appointment->start,
                 'end' => date('Y-m-d', strtotime($appointment->date)) . 'T' . $appointment->end,
                 'resourceId' => $appointment->device_id,

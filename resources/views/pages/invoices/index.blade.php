@@ -70,7 +70,7 @@
                                        name="patient_file_no"
                                        value="{{request()->input('patient_file_no')}}">
                             </td>
-                            <td colspan="3">
+                            <!-- <td colspan="3">
                                 <select class="form-control bg-light border-0 w-100" name="nurse_id" id="nurse_id">
                                     <option value="">--nurse--</option>
                                     @foreach($nurses as $nurse)
@@ -78,7 +78,7 @@
                                             {{request()->input('nurse_id') == $nurse->id ? 'selected' : ''}} value="{{$nurse->id}}">{{$nurse->name}}</option>
                                     @endforeach
                                 </select>
-                            </td>
+                            </td> -->
                             <td colspan="3">
                                 <select class="form-control bg-light border-0 w-100" name="user_id" id="user_id">
                                     <option value="">--user--</option>
@@ -109,7 +109,7 @@
                             <th class="text-right">Master</th>
                             <th class="text-right">Link</th>
                             <th class="text-right">Balance</th>
-                            <th>Nurse</th>
+                            <!-- th>Nurse</th> -->
 {{--                            <th>Notes</th>--}}
                             <th class="text-center noprint">Actions</th>
                         </tr>
@@ -151,7 +151,7 @@
                                 <td class="text-right">{{$invoice->master > 0 ? number_format($invoice->master, 3) : '-'}}</td>
                                 <td class="text-right">
                                     <div>
-                                        {{$invoice->knet_link + $invoice->credit_link > 0 ? number_format($invoice->knet_link + $invoice->credit_link, 3) : '-'}}
+                                        {{$invoice->knet_link + $invoice->credit_link + $invoice->deema_link > 0 ? number_format($invoice->knet_link + $invoice->credit_link + $invoice->deema_link, 3) : '-'}}
                                     </div>
                                     <div>
                                         @if ($invoice->knet_link > 0)
@@ -160,10 +160,13 @@
                                         @if ($invoice->credit_link > 0)
                                             <span style="font-size: 0.6rem" class="badge badge-pill badge-warning">Credit Card</span>
                                         @endif
+                                        @if ($invoice->deema_link > 0)
+                                            <span style="font-size: 0.6rem" class="badge badge-pill badge-danger">Deema</span>
+                                        @endif
                                     </div>
                                 </td>
                                 <td class="text-right text-danger">{{$invoice->balance > 0 ? number_format($invoice->balance, 3) : '-'}}</td>
-                                <td>{{$invoice->nurse_id ? $invoice->nurse->name : '-'}}</td>
+                                <!-- <td>{{$invoice->nurse_id ? $invoice->nurse->name : '-'}}</td> -->
 {{--                                <td class="text-wrap small">{{$invoice->notes}}</td>--}}
 
                                 <td class="text-center noprint">

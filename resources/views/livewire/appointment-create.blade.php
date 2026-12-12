@@ -348,7 +348,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-md-4">
+                            <!-- <div class="col-md-4">
                                 <div class="form-group">
                                     <label class="text-primary" for="nurse_id">Nurse</label>
                                     <select wire:model="nurse_id"
@@ -363,7 +363,7 @@
                                         <span class="text-danger small">{{ $errors->first('nurse_is_busy') }}</span>
                                     @endif
                                 </div>
-                            </div>
+                            </div> -->
 
                             <div class="col-md-4">
                                 <div class="form-group">

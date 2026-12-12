@@ -253,7 +253,7 @@
                             <input class="form-control {{$errors->has('knet_ratio')?'border-danger':''}}"
                                    type="number"
                                    min="0"
-                                   step="0.001"
+                                   step="0.0001"
                                    id="knet_ratio"
                                    name="knet_ratio" value="{{old('knet_ratio',$account_group->knet_ratio)}}">
                             @if($errors->has('knet_ratio'))
@@ -267,7 +267,7 @@
                             <input class="form-control {{$errors->has('knet_bankcharge_ratio')?'border-danger':''}}"
                                    type="number"
                                    min="0"
-                                   step="0.001"
+                                   step="0.0001"
                                    id="knet_bankcharge_ratio"
                                    name="knet_bankcharge_ratio" value="{{old('knet_bankcharge_ratio',$account_group->knet_bankcharge_ratio)}}">
                             @if($errors->has('knet_bankcharge_ratio'))
@@ -281,7 +281,7 @@
                             <input class="form-control {{$errors->has('visa_ratio')?'border-danger':''}}"
                                    type="number"
                                    min="0"
-                                   step="0.001"
+                                   step="0.0001"
                                    id="visa_ratio"
                                    name="visa_ratio" value="{{old('visa_ratio',$account_group->visa_ratio)}}">
                             @if($errors->has('visa_ratio'))
@@ -295,7 +295,7 @@
                             <input class="form-control {{$errors->has('visa_bankcharge_ratio')?'border-danger':''}}"
                                    type="number"
                                    min="0"
-                                   step="0.001"
+                                   step="0.0001"
                                    id="visa_bankcharge_ratio"
                                    name="visa_bankcharge_ratio" value="{{old('visa_bankcharge_ratio',$account_group->visa_bankcharge_ratio)}}">
                             @if($errors->has('visa_bankcharge_ratio'))
@@ -309,7 +309,7 @@
                             <input class="form-control {{$errors->has('master_ratio')?'border-danger':''}}"
                                    type="number"
                                    min="0"
-                                   step="0.001"
+                                   step="0.0001"
                                    id="master_ratio"
                                    name="master_ratio" value="{{old('master_ratio',$account_group->master_ratio)}}">
                             @if($errors->has('master_ratio'))
@@ -323,7 +323,7 @@
                             <input class="form-control {{$errors->has('master_bankcharge_ratio')?'border-danger':''}}"
                                    type="number"
                                    min="0"
-                                   step="0.001"
+                                   step="0.0001"
                                    id="master_bankcharge_ratio"
                                    name="master_bankcharge_ratio" value="{{old('master_bankcharge_ratio',$account_group->master_bankcharge_ratio)}}">
                             @if($errors->has('master_bankcharge_ratio'))

@@ -74,7 +74,7 @@
                             <th class="text-left">Civil ID</th>
                             <th class="text-left">Device</th>
                             <th class="text-left">Status</th>
-                            <th class="text-left">Nurse</th>
+                            <!-- <th class="text-left">Nurse</th> -->
                             <th class="text-left">Remarks</th>
                         </tr>
                         </thead>
@@ -96,7 +96,7 @@
                                 <td>{{$appointment->civil_id}}</td>
                                 <td>{{$appointment->app_device->name}}</td>
                                 <td>{{$appointment->status->name}}</td>
-                                <td>{{$appointment->nurse_id ? $appointment->nurse->name:'-'}}</td>
+                                <!-- <td>{{$appointment->nurse_id ? $appointment->nurse->name:'-'}}</td> -->
                                 <td class="text-wrap">{{$appointment->notes}}</td>
                             </tr>
                         @endforeach

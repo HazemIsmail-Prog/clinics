@@ -99,17 +99,7 @@
                     <td style="border: 0 !important;">{{$invoice->doctor->department->name}}</td>
                 </tr>
 
-                <tr>
-                    <th style="border: 0 !important;" class="text-right">Doctor</th>
-                    <td style="border: 0 !important;">{{$invoice->doctor->name}}</td>
-                </tr>
 
-                @if($invoice->nurse_id)
-                    <tr>
-                        <th style="border: 0 !important;" class="text-right">Nurse</th>
-                        <td style="border: 0 !important;">{{$invoice->nurse->name}}</td>
-                    </tr>
-                @endif
             </table>
         </div>
 
@@ -214,6 +204,13 @@
                     <tr>
                         <th class="text-right">Credit Card Link</th>
                         <td class="text-right">{{number_format($invoice->credit_link, 3)}}</td>
+                    </tr>
+                @endif
+                @if($invoice->deema_link > 0)
+
+                    <tr>
+                        <th class="text-right">Deema Link</th>
+                        <td class="text-right">{{number_format($invoice->deema_link, 3)}}</td>
                     </tr>
                 @endif
                 @if($invoice->balance > 0)

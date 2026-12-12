@@ -60,7 +60,7 @@
                     @endif
                 </div>
 
-                <div class="col-md-6">
+                <!-- <div class="col-md-6">
                     @if($nurses)
                         <div class="form-group">
                             <select wire:model="nurse_id" name="nurse_id" id="nurse_id"
@@ -75,7 +75,7 @@
                             @endif
                         </div>
                     @endif
-                </div>
+                </div> -->
             </div>
 
 
@@ -353,6 +353,22 @@
                                         </td>
                                         <td>
                                             <button wire:click="pay_all('credit_link')" tabindex="-1"
+                                                    class="btn btn-outline-primary btn-sm">Pay All
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center">
+                                            Deema Link
+                                        </td>
+                                        <td>
+                                            <input wire:model="deema_link" type="number" name="deema_link" id="deema_link"
+                                                   placeholder="Deema Link"
+                                                   class="form-control bg-transparent {{ $errors->has('total_paid') ? 'is-invalid' : '' }}"
+                                                   step="0.001">
+                                        </td>
+                                        <td>
+                                            <button wire:click="pay_all('deema_link')" tabindex="-1"
                                                     class="btn btn-outline-primary btn-sm">Pay All
                                             </button>
                                         </td>

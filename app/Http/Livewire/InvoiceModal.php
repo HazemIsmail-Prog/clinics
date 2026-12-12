@@ -44,6 +44,7 @@ class InvoiceModal extends Component
     public $master;
     public $knet_link;
     public $credit_link;
+    public $deema_link;
     public $balance;
     public $notes;
     public $rows_number = 1;
@@ -75,6 +76,7 @@ class InvoiceModal extends Component
                 'master' => 'nullable | numeric | min:0',
                 'knet_link' => 'nullable | numeric | min:0',
                 'credit_link' => 'nullable | numeric | min:0',
+                'deema_link' => 'nullable | numeric | min:0',
                 'balance' => 'numeric | min:0',
             ];
         }
@@ -124,6 +126,7 @@ class InvoiceModal extends Component
             $this->master = $this->invoice->master == 0 ? '' : $this->invoice->master;
             $this->knet_link = $this->invoice->knet_link == 0 ? '' : $this->invoice->knet_link;
             $this->credit_link = $this->invoice->credit_link == 0 ? '' : $this->invoice->credit_link;
+            $this->deema_link = $this->invoice->deema_link == 0 ? '' : $this->invoice->deema_link;
             $this->notes = $this->invoice->notes;
             $this->patient_id = $this->invoice->patient_id;
             $this->is_insurance = $this->invoice->type == 'Insurance Invoice';
@@ -151,7 +154,7 @@ class InvoiceModal extends Component
                 $this->master = '';
                 $this->knet_link = '';
                 $this->credit_link = '';
-        
+                $this->deema_link = '';
                 $this->notes = '';
         
                 $this->doctors = [];
@@ -192,6 +195,7 @@ class InvoiceModal extends Component
             case 'master':
             case 'knet_link':
             case 'credit_link':
+            case 'deema_link':
             case 'is_insurance':
                 $this->get_total_and_balance();
                 break;
@@ -219,6 +223,9 @@ class InvoiceModal extends Component
                 break;
             case 'credit_link':
                 $this->credit_link = $this->total_amount;
+                break;
+            case 'deema_link':
+                $this->deema_link = $this->total_amount;
                 break;
         }
         $this->get_total_and_balance();
@@ -271,6 +278,7 @@ class InvoiceModal extends Component
         $this->master = '';
         $this->knet_link = '';
         $this->credit_link = '';
+        $this->deema_link = '';
     }
 
     public function get_total_and_balance()
@@ -290,6 +298,7 @@ class InvoiceModal extends Component
             $this->master = '';
             $this->knet_link = '';
             $this->credit_link = '';
+            $this->deema_link = '';
             $this->total_paid = 0;
             $this->balance = 0;
             $this->difference = 0;
@@ -301,7 +310,8 @@ class InvoiceModal extends Component
                 ($this->visa !== "" ? $this->visa : 0) +
                 ($this->master !== "" ? $this->master : 0) +
                 ($this->knet_link !== "" ? $this->knet_link : 0) +
-                ($this->credit_link !== "" ? $this->credit_link : 0);
+                ($this->credit_link !== "" ? $this->credit_link : 0) +
+                ($this->deema_link !== "" ? $this->deema_link : 0);
             $this->balance = $this->total_amount - $total_paid;
             $this->difference = $this->total_amount - $total_paid;
         }
@@ -359,6 +369,7 @@ class InvoiceModal extends Component
             'master' => $this->master == "" ? 0 : $this->master,
             'knet_link' => $this->knet_link == "" ? 0 : $this->knet_link,
             'credit_link' => $this->credit_link == "" ? 0 : $this->credit_link,
+            'deema_link' => $this->deema_link == "" ? 0 : $this->deema_link,
             'balance' => $this->balance,
             'type' => $this->is_insurance ? 'Insurance Invoice' : 'Billing Invoice',
             'notes' => $this->notes,
@@ -400,6 +411,7 @@ class InvoiceModal extends Component
             'master' => $this->master == "" ? 0 : $this->master,
             'knet_link' => $this->knet_link == "" ? 0 : $this->knet_link,
             'credit_link' => $this->credit_link == "" ? 0 : $this->credit_link,
+            'deema_link' => $this->deema_link == "" ? 0 : $this->deema_link,
             'balance' => $this->balance,
             'type' => $this->is_insurance ? 'Insurance Invoice' : 'Billing Invoice',
             'notes' => $this->notes,
@@ -528,6 +540,9 @@ class InvoiceModal extends Component
 
         $credit_link_income = $account_group->credit_link_ratio;
         $credit_link_bank_commission = $account_group->credit_link_bankcharge_ratio;
+
+        $deema_link_income = $account_group->deema_link_ratio;
+        $deema_link_bank_commission = $account_group->deema_link_bankcharge_ratio;
 
         $insurance_account = $account_group->insurance_account;
 
@@ -662,6 +677,25 @@ class InvoiceModal extends Component
                     'account_id' => $bank_charge_account,  // Bank Charge Account
                     'narration' => 'Credit Card Link Bank Charges of Inv-' . $invoice_no . ' for ' . $clinic_name,
                     'debit' => 0.250 + round($this->credit_link * 2 / 100 , 3 ),
+                    'credit' => 0,
+                ];
+            }
+
+            if ($this->deema_link > 0) {
+                $commission = round($this->deema_link * 6 / 100 , 3 ) + 0.100;
+                $voucher_details_data [] = [
+                    'account_group_id' => auth()->user()->clinic->account_group_id,
+                    'account_id' => $bank_account,  // Bank Account
+                    'narration' => 'Deema Link of Inv-' . $invoice_no . ' for ' . $clinic_name,
+                    'debit' => $this->deema_link  - $commission,
+                    'credit' => 0,
+                ];
+
+                $voucher_details_data [] = [
+                    'account_group_id' => auth()->user()->clinic->account_group_id,
+                    'account_id' => $bank_charge_account,  // Bank Charge Account
+                    'narration' => 'Deema Link Bank Charges of Inv-' . $invoice_no . ' for ' . $clinic_name,
+                    'debit' => $commission,
                     'credit' => 0,
                 ];
             }

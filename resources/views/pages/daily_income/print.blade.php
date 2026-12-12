@@ -32,7 +32,7 @@
                 <th class="text-center">Mobile</th>
                 <th class="text-left">Department</th>
                 <th class="text-left">Doctor</th>
-                <th class="text-left">Nurse</th>
+                <!-- <th class="text-left">Nurse</th> -->
                 <th class="text-right">Paid</th>
             </tr>
             </thead>
@@ -47,8 +47,8 @@
                     <td class="text-center">{{$invoice->patient->mobile}}</td>
                     <td class="text-left">{{$invoice->doctor->department->name}}</td>
                     <td class="text-left">{{$invoice->doctor->name}}</td>
-                    <td class="text-left">{{$invoice->nurse_id ? $invoice->nurse->name : '-'}}</td>
-                    <td class="text-right">{{number_format($invoice->cash + $invoice->knet + $invoice->visa + $invoice->master + $invoice->knet_link + $invoice->credit_link ,3)}}</td>
+                   <!-- <td class="text-left">{{$invoice->nurse_id ? $invoice->nurse->name : '-'}}</td> -->
+                    <td class="text-right">{{number_format($invoice->cash + $invoice->knet + $invoice->visa + $invoice->master + $invoice->knet_link + $invoice->credit_link + $invoice->deema_link,3)}}</td>
                 </tr>
             @endforeach
             </tbody>

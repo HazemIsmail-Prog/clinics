@@ -40,7 +40,7 @@
                     <th>Start</th>
                     <th>End</th>
                     <th>Status</th>
-                    <th>Nurse</th>
+                    <!-- <th>Nurse</th> -->
                     <th class="text-left">Remarks</th>
                 </tr>
 
@@ -56,7 +56,7 @@
                     <td nowrap>{{date('H:i', strtotime($appointment->start))}}</td>
                     <td nowrap>{{date('H:i', strtotime($appointment->end))}}</td>
                     <td nowrap>{{$appointment->status->name}}</td>
-                    <td nowrap>{{$appointment->nurse_id ? $appointment->nurse->name : '-'}}</td>
+                    <!-- <td nowrap>{{$appointment->nurse_id ? $appointment->nurse->name : '-'}}</td> -->
                     <td class="text-left">{{$appointment->notes}}</td>
                 </tr>
             @endforeach

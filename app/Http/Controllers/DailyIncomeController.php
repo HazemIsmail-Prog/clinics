@@ -49,7 +49,7 @@ class DailyIncomeController extends Controller
                 $q2->whereDate('created_at', $request->date);
             })
             ->withCount(['invoices as paid_amount' => function ($q) use ($request) {
-                $q->select(DB::raw('SUM(cash) + SUM(knet) + SUM(visa) + SUM(master) + SUM(knet_link) + SUM(credit_link)'));
+                $q->select(DB::raw('SUM(cash) + SUM(knet) + SUM(visa) + SUM(master) + SUM(knet_link) + SUM(credit_link) + SUM(deema_link)'));
                 $q->whereDate('created_at', $request->date);
             }])
             ->withCount(['invoices as new_patients' => function ($q) use ($request) {

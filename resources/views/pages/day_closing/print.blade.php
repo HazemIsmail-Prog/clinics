@@ -80,8 +80,12 @@
                 <td class="text-right">{{number_format($invoices->sum('credit_link'),3)}}</td>
             </tr>
             <tr>
+                <td class="text-center">Deema Link</td>
+                <td class="text-right">{{number_format($invoices->sum('deema_link'),3)}}</td>
+            </tr>
+            <tr>
                 <th class="text-center">Total</th>
-                <th class="text-right">{{number_format($invoices->sum('cash') + $invoices->sum('knet') + $invoices->sum('visa') + $invoices->sum('master')+ $invoices->sum('knet_link')+ $invoices->sum('credit_link'),3)}}</th>
+                <th class="text-right">{{number_format($invoices->sum('cash') + $invoices->sum('knet') + $invoices->sum('visa') + $invoices->sum('master')+ $invoices->sum('knet_link')+ $invoices->sum('credit_link')+ $invoices->sum('deema_link'),3)}}</th>
             </tr>
 
             @if($invoices->count()>0)

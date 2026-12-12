@@ -28,6 +28,7 @@ class BalanceInvoice extends Component
     public $master;
     public $knet_link;
     public $credit_link;
+    public $deema_link;
     public $balance;
     public $difference;
     public $notes;
@@ -42,6 +43,7 @@ class BalanceInvoice extends Component
             'master' => 'nullable | numeric | min:0',
             'knet_link' => 'nullable | numeric | min:0',
             'credit_link' => 'nullable | numeric | min:0',
+            'deema_link' => 'nullable | numeric | min:0',
             'balance' => 'numeric | min:0',
             'total_paid' => 'numeric|required|not_in:0'
         ];
@@ -82,6 +84,7 @@ class BalanceInvoice extends Component
                 $this->master = $this->invoice_to_edit->master > 0 ? $this->invoice_to_edit->master : '';
                 $this->knet_link = $this->invoice_to_edit->knet_link > 0 ? $this->invoice_to_edit->knet_link : '';
                 $this->credit_link = $this->invoice_to_edit->credit_link > 0 ? $this->invoice_to_edit->credit_link : '';
+                $this->deema_link = $this->invoice_to_edit->deema_link > 0 ? $this->invoice_to_edit->deema_link : '';
                 $this->get_total_and_balance();
                 break;
         }
@@ -97,6 +100,7 @@ class BalanceInvoice extends Component
             case 'master':
             case 'knet_link':
             case 'credit_link':
+            case 'deema_link':
             case 'is_insurance':
                 $this->get_total_and_balance();
                 break;
@@ -155,6 +159,7 @@ class BalanceInvoice extends Component
             'master' => $this->master == "" ? 0 : $this->master,
             'knet_link' => $this->knet_link == "" ? 0 : $this->knet_link,
             'credit_link' => $this->credit_link == "" ? 0 : $this->credit_link,
+            'deema_link' => $this->deema_link == "" ? 0 : $this->deema_link,
             'balance' => $this->balance,
             'type' => 'Balance Invoice',
             'notes' => $this->notes,
@@ -194,6 +199,7 @@ class BalanceInvoice extends Component
             'master' => $this->master == "" ? 0 : $this->master,
             'knet_link' => $this->knet_link == "" ? 0 : $this->knet_link,
             'credit_link' => $this->credit_link == "" ? 0 : $this->credit_link,
+            'deema_link' => $this->deema_link == "" ? 0 : $this->deema_link,
             'balance' => $this->balance,
             'notes' => $this->notes,
         ];
@@ -295,6 +301,9 @@ class BalanceInvoice extends Component
 
         $credit_link_income = $account_group->credit_link_ratio;
         $credit_link_bank_commission = $account_group->credit_link_bankcharge_ratio;
+
+        $deema_link_income = $account_group->deema_link_ratio;
+        $deema_link_bank_commission = $account_group->deema_link_bankcharge_ratio;
 
 
         $voucher_details_data = [];
@@ -407,7 +416,26 @@ class BalanceInvoice extends Component
             ];
         }
 
-        
+        if ($this->deema_link > 0) {
+            $commission = round($this->deema_link * 6 / 100 , 3 ) + 0.100;
+            $voucher_details_data [] = [
+                'account_group_id' => auth()->user()->clinic->account_group_id,
+                'account_id' => $bank_account,  // Bank Account
+                'narration' => 'Deema Link of Inv-' . $current_invoice_no . ' for ' . auth()->user()->clinic->name . ' (Ref: ' . $ref_invoice_no . ")",
+                'debit' => $this->deema_link  - $commission,
+                'credit' => 0,
+            ];
+
+            $voucher_details_data [] = [
+                'account_group_id' => auth()->user()->clinic->account_group_id,
+                'account_id' => $bank_charge_account,  // Bank Charge Account
+                'narration' => 'Deema Bank Charges of Inv-' . $current_invoice_no . ' for ' . auth()->user()->clinic->name . ' (Ref: ' . $ref_invoice_no . ")",
+                'debit' => $commission,
+                'credit' => 0,
+            ];
+        }
+
+
 
         return $voucher_details_data;
 
@@ -435,6 +463,9 @@ class BalanceInvoice extends Component
             case 'credit_link':
                 $this->credit_link = $this->total_amount;
                 break;
+            case 'deema_link':
+                $this->deema_link = $this->total_amount;
+                break;
         }
         $this->get_total_and_balance();
     }
@@ -447,6 +478,7 @@ class BalanceInvoice extends Component
         $this->master = '';
         $this->knet_link = '';
         $this->credit_link = '';
+        $this->deema_link = '';
     }
 
     public function get_total_and_balance()
@@ -460,7 +492,8 @@ class BalanceInvoice extends Component
             ($this->visa !== "" ? $this->visa : 0) +
             ($this->master !== "" ? $this->master : 0)+
             ($this->knet_link !== "" ? $this->knet_link : 0)+
-            ($this->credit_link !== "" ? $this->credit_link : 0);
+            ($this->credit_link !== "" ? $this->credit_link : 0)+
+            ($this->deema_link !== "" ? $this->deema_link : 0);
         $this->balance = $this->total_amount - $this->total_paid;
         $this->difference = $this->total_amount - $this->total_paid;
         $this->validate();
