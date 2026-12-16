@@ -107,7 +107,10 @@
                             <th class="text-right">K-Net</th>
                             <th class="text-right">VISA</th>
                             <th class="text-right">Master</th>
-                            <th class="text-right">Link</th>
+                            <th class="text-right">K-Net Link</th>
+                            <th class="text-right">Credit Card Link</th>
+                            <th class="text-right">Deema Link</th>
+                            <th class="text-right">KIB Link</th>
                             <th class="text-right">Balance</th>
                             <!-- th>Nurse</th> -->
 {{--                            <th>Notes</th>--}}
@@ -149,25 +152,10 @@
                                 <td class="text-right">{{$invoice->knet > 0 ? number_format($invoice->knet, 3) : '-'}}</td>
                                 <td class="text-right">{{$invoice->visa > 0 ? number_format($invoice->visa, 3) : '-'}}</td>
                                 <td class="text-right">{{$invoice->master > 0 ? number_format($invoice->master, 3) : '-'}}</td>
-                                <td class="text-right">
-                                    <div>
-                                        {{$invoice->knet_link + $invoice->credit_link + $invoice->deema_link + $invoice->kib_link > 0 ? number_format($invoice->knet_link + $invoice->credit_link + $invoice->deema_link + $invoice->kib_link, 3) : '-'}}
-                                    </div>
-                                    <div>
-                                        @if ($invoice->knet_link > 0)
-                                            <span style="font-size: 0.6rem" class="badge badge-pill badge-success">Knet</span>
-                                        @endif
-                                        @if ($invoice->credit_link > 0)
-                                            <span style="font-size: 0.6rem" class="badge badge-pill badge-warning">Credit Card</span>
-                                        @endif
-                                        @if ($invoice->deema_link > 0)
-                                            <span style="font-size: 0.6rem" class="badge badge-pill badge-danger">Deema</span>
-                                        @endif
-                                        @if ($invoice->kib_link > 0)
-                                            <span style="font-size: 0.6rem" class="badge badge-pill badge-info">KIB</span>
-                                        @endif
-                                    </div>
-                                </td>
+                                <td class="text-right">{{$invoice->knet_link > 0 ? number_format($invoice->knet_link, 3) : '-'}}</td>
+                                <td class="text-right">{{$invoice->credit_link > 0 ? number_format($invoice->credit_link, 3) : '-'}}</td>
+                                <td class="text-right">{{$invoice->deema_link > 0 ? number_format($invoice->deema_link, 3) : '-'}}</td>
+                                <td class="text-right">{{$invoice->kib_link > 0 ? number_format($invoice->kib_link, 3) : '-'}}</td>
                                 <td class="text-right text-danger">{{$invoice->balance > 0 ? number_format($invoice->balance, 3) : '-'}}</td>
                                 <!-- <td>{{$invoice->nurse_id ? $invoice->nurse->name : '-'}}</td> -->
 {{--                                <td class="text-wrap small">{{$invoice->notes}}</td>--}}

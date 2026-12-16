@@ -18,13 +18,13 @@
                 <thead>
 
                 <tr>
-                    <td colspan="8" class="clinic_name">{{auth()->user()->clinic->name}}</td>
+                    <td colspan="12" class="clinic_name">{{auth()->user()->clinic->name}}</td>
                 </tr>
                 <tr>
-                    <td colspan="8" class="page-title">Treatment Wise Monthly View</td>
+                    <td colspan="12" class="page-title">Treatment Wise Monthly View</td>
                 </tr>
                 <tr>
-                    <td colspan="8" class="page-info">Report From {{date('d-m-Y',strtotime($start_date))}}
+                    <td colspan="12" class="page-info">Report From {{date('d-m-Y',strtotime($start_date))}}
                         to {{date('d-m-Y',strtotime($end_date))}}</td>
                 </tr>
                 </thead>
@@ -32,7 +32,7 @@
                 @foreach($data as $row)
 
                     <tr>
-                    <td colspan="8" class="account_name">
+                    <td colspan="12" class="account_name">
                         {{$row->name}}
                     </td>
                 </tr>
@@ -44,7 +44,10 @@
                     <th class="text-right">K-Net</th>
                     <th class="text-right">VISA</th>
                     <th class="text-right">Master Card</th>
-                    <th class="text-right">Link</th>
+                    <th class="text-right">K-Net Link</th>
+                    <th class="text-right">Credit Card Link</th>
+                    <th class="text-right">Deema Link</th>
+                    <th class="text-right">KIB Link</th>
                     <th class="text-right">Balance</th>
                     <th class="text-right">Collection</th>
                 </tr>
@@ -59,7 +62,10 @@
                         <td class="text-right">{{$invoice->knet <= 0 ? '-' : number_format($invoice->knet,3)}}</td>
                         <td class="text-right">{{$invoice->visa <= 0 ? '-' : number_format($invoice->visa,3)}}</td>
                         <td class="text-right">{{$invoice->master <= 0 ? '-' : number_format($invoice->master,3)}}</td>
-                        <td class="text-right">{{$invoice->knet_link + $invoice->credit_link + $invoice->deema_link + $invoice->kib_link <= 0 ? '-' : number_format($invoice->knet_link + $invoice->credit_link + $invoice->deema_link + $invoice->kib_link,3)}}</td>
+                        <td class="text-right">{{$invoice->knet_link <= 0 ? '-' : number_format($invoice->knet_link,3)}}</td>
+                        <td class="text-right">{{$invoice->credit_link <= 0 ? '-' : number_format($invoice->credit_link,3)}}</td>
+                        <td class="text-right">{{$invoice->deema_link <= 0 ? '-' : number_format($invoice->deema_link,3)}}</td>
+                        <td class="text-right">{{$invoice->kib_link <= 0 ? '-' : number_format($invoice->kib_link,3)}}</td>
                         <td class="text-right">{{$invoice->balance <= 0 ? '-' : number_format($invoice->balance,3)}}</td>
                         <td class="text-right">{{$invoice->cash + $invoice->knet + $invoice->visa + $invoice->master + $invoice->knet_link + $invoice->credit_link + $invoice->deema_link + $invoice->kib_link <= 0 ? '-' : number_format($invoice->cash + $invoice->knet + $invoice->visa + $invoice->master + $invoice->knet_link + $invoice->credit_link + $invoice->deema_link + $invoice->kib_link,3)}}</td>
                     </tr>
@@ -72,7 +78,10 @@
                     <th class="text-right">{{$row->invoices->sum('knet') <= 0 ? '-' : number_format($row->invoices->sum('knet'),3) }}</th>
                     <th class="text-right">{{$row->invoices->sum('visa') <= 0 ? '-' : number_format($row->invoices->sum('visa'),3) }}</th>
                     <th class="text-right">{{$row->invoices->sum('master') <= 0 ? '-' : number_format($row->invoices->sum('master'),3) }}</th>
-                    <th class="text-right">{{$row->invoices->sum('knet_link') + $row->invoices->sum('credit_link') + $row->invoices->sum('deema_link') + $row->invoices->sum('kib_link') <= 0 ? '-' : number_format($row->invoices->sum('knet_link') + $row->invoices->sum('credit_link') + $row->invoices->sum('deema_link') + $row->invoices->sum('kib_link'),3) }}</th>
+                    <th class="text-right">{{$row->invoices->sum('knet_link') <= 0 ? '-' : number_format($row->invoices->sum('knet_link'),3) }}</th>
+                    <th class="text-right">{{$row->invoices->sum('credit_link') <= 0 ? '-' : number_format($row->invoices->sum('credit_link'),3) }}</th>
+                    <th class="text-right">{{$row->invoices->sum('deema_link') <= 0 ? '-' : number_format($row->invoices->sum('deema_link'),3) }}</th>
+                    <th class="text-right">{{$row->invoices->sum('kib_link') <= 0 ? '-' : number_format($row->invoices->sum('kib_link'),3) }}</th>
                     <th class="text-right">{{$row->invoices->sum('balance') <= 0 ? '-' : number_format($row->invoices->sum('balance'),3) }}</th>
                     <th class="text-right">{{$row->invoices->sum('cash') + $row->invoices->sum('knet') + $row->invoices->sum('visa') + $row->invoices->sum('master') + $row->invoices->sum('knet_link') + $row->invoices->sum('credit_link') + $row->invoices->sum('deema_link') + $row->invoices->sum('kib_link') <= 0 ? '-' : number_format($row->invoices->sum('cash') + $row->invoices->sum('knet') + $row->invoices->sum('visa') + $row->invoices->sum('master') + $row->invoices->sum('knet_link') + $row->invoices->sum('credit_link') + $row->invoices->sum('deema_link') + $row->invoices->sum('kib_link'),3) }}</th>
                 </tr>
